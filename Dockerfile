@@ -1,9 +1,6 @@
 FROM node:24-bookworm-slim
 
 ENV DSH_HOME=/home/node/.dsh
-ENV HERDR_ENV=1
-ENV HERDR_SOCKET_PATH=/run/herdr/herdr.sock
-ENV HERDR_BIN_PATH=/usr/local/bin/herdr
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -15,8 +12,8 @@ RUN apt-get update \
 
 RUN npm install -g pnpm @deepseek-ai/dsh@0.2.0-rc.2
 
-RUN mkdir -p /home/node/.dsh /workspace /run/herdr \
-    && chown -R node:node /home/node /workspace /run/herdr
+RUN mkdir -p /home/node/.dsh /workspace \
+    && chown -R node:node /home/node /workspace
 
 USER node
 WORKDIR /workspace

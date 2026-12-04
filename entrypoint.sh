@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-#!/usr/binenv bash
 set -Eeuo pipefail
 
 # DSH 自体はコンテナ内の loopback で待ち受ける。
