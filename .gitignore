@@ -1,4 +1,3 @@
-# 手元の作業フォルダ（compose が /workspace に当てる）と、イメージに入れていない実行ファイル、秘密
+# 手元の作業フォルダ（compose が /workspace に当てる）と、秘密
 workspace/
-vendor/
 .env
