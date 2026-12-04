@@ -1,0 +1,24 @@
+name: deepseek-harness
+
+services:
+  dsh:
+    build: .
+    image: deepseek-harness-compose:latest
+    container_name: dsh-discord
+    init: true
+    restart: unless-stopped
+    environment:
+      DSH_HOME: /home/node/.dsh
+      TZ: Asia/Tokyo
+      HERDR_ENV: "1"
+      HERDR_SOCKET_PATH: /run/herdr/herdr.sock
+      HERDR_BIN_PATH: /usr/local/bin/herdr
+    ports:
+      - "127.0.0.1:3080:3080"
+    volumes:
+      - dsh_home:/home/node/.dsh
+      - ./workspace:/workspace
+      - /home/takano32/.config/herdr/sessions/nilkani06/herdr.sock:/run/herdr/herdr.sock
+
+volumes:
+  dsh_home:
