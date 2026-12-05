@@ -10,6 +10,7 @@ services:
     environment:
       DSH_HOME: /home/node/.dsh
       TZ: Asia/Tokyo
+      DSH_TRUSTED_HOSTS: ${DSH_TRUSTED_HOSTS:-dsh.no32.tk}
     ports:
       - "127.0.0.1:3080:3080"
     volumes:
