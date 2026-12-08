@@ -14,8 +14,6 @@ services:
     ports:
       - "127.0.0.1:3080:3080"
     volumes:
-      - dsh_home:/home/node/.dsh
+      # dsh の状態（ログイン、セッション、保存先）。ホストの ./dsh-home（版管理の外、持ち主は uid 1000 = node）
+      - ./dsh-home:/home/node/.dsh
       - ./workspace:/workspace
-
-volumes:
-  dsh_home:

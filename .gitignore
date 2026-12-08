@@ -1,3 +1,5 @@
 # 手元の作業フォルダ（compose が /workspace に当てる）と、秘密
 workspace/
 .env
+# dsh の状態（ログイン、セッション。uid 1000 の持ち物）
+dsh-home/
