@@ -7,6 +7,12 @@ services:
     container_name: dsh-discord
     init: true
     restart: unless-stopped
+    # 常駐なので、ログを無限に溜めない（json-file の既定は上限が無い。最大 250MB で古いものから消える）
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
     environment:
       DSH_HOME: /home/node/.dsh
       TZ: Asia/Tokyo
