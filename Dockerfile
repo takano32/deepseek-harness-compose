@@ -10,7 +10,7 @@ RUN apt-get update \
        socat \
     && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g pnpm @deepseek-ai/dsh@0.2.0-rc.2
+RUN npm install -g pnpm @deepseek-ai/dsh@0.3.0-rc.2
 
 RUN mkdir -p /home/node/.dsh /workspace \
     && chown -R node:node /home/node /workspace
